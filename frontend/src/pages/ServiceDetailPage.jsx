@@ -505,7 +505,7 @@ export default function ServiceDetailPage() {
               controls
               playsInline
               preload="metadata"
-              poster={service.media?.hero?.url || service.imageUrl}
+              poster={service.media?.hero?.url || service.imageUrl || '/logo.png'}
               className="max-h-[520px] w-auto max-w-full rounded-2xl shadow-lg"
             >
               <source src={uploadedVideoUrlResolved} />

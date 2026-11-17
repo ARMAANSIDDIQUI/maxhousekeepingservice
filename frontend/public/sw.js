@@ -4,7 +4,7 @@
  * - Saves /media/site/*.mp4 Hero Videos locally in persistent Cache Storage with HTTP 206 Range support for instant loading
  */
 
-const CACHE_NAME = 'max-housekeeping-v3.1';
+const CACHE_NAME = 'max-housekeeping-v3.2';
 const HERO_MEDIA_CACHE = 'max-hero-media-v1';
 const STATIC_ASSETS = [
   '/manifest.json',
@@ -146,7 +146,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 4. Same-origin images & icons: Stale-While-Revalidate (NEVER cache text/html responses)
+  // 4. Same-origin images & icons: Stale-While-Revalidate (ONLY for explicit static file extensions)
+  if (!/\.(png|jpg|jpeg|webp|gif|svg|ico|woff2?|ttf|json)$/i.test(url.pathname)) {
+    return;
+  }
+
   event.respondWith(
     caches.match(req).then((cachedResponse) => {
       if (cachedResponse) {
@@ -170,21 +174,23 @@ self.addEventListener('fetch', (event) => {
         return cachedResponse;
       }
 
-      return fetch(req).then((networkResponse) => {
-        const ct = networkResponse?.headers?.get('content-type') || '';
-        if (
-          networkResponse &&
-          networkResponse.status === 200 &&
-          networkResponse.type === 'basic' &&
-          !ct.includes('text/html')
-        ) {
-          const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(req, responseToCache);
-          }).catch(() => {});
-        }
-        return networkResponse;
-      });
+      return fetch(req)
+        .then((networkResponse) => {
+          const ct = networkResponse?.headers?.get('content-type') || '';
+          if (
+            networkResponse &&
+            networkResponse.status === 200 &&
+            networkResponse.type === 'basic' &&
+            !ct.includes('text/html')
+          ) {
+            const responseToCache = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(req, responseToCache);
+            }).catch(() => {});
+          }
+          return networkResponse;
+        })
+        .catch(() => new Response('', { status: 408, statusText: 'Network Error' }));
     })
   );
 });
