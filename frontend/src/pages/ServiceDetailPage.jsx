@@ -500,53 +500,34 @@ export default function ServiceDetailPage() {
 
         {/* Uploaded Field Video Walkthrough */}
         {uploadedVideoUrlResolved && (
-          <div className="p-6 sm:p-8 rounded-3xl bg-[#10231D] text-[#F4EFE6] border-2 border-[#E9A23B]/40 shadow-xl mb-14">
-            <div className="text-center max-w-xl mx-auto mb-6">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#E9A23B] flex items-center justify-center gap-1.5">
-                <LuVideo className="w-4 h-4" />
-                <span>SERVICE IN ACTION • FIELD HD WALKTHROUGH</span>
-              </span>
-              <h3 className="font-display font-black text-2xl sm:text-3xl text-[#F4EFE6] mt-1.5">
-                Watch Our Expert Cleaning Process
-              </h3>
-              <p className="text-xs text-[#A3B8B0] mt-1">
-                See how our verified crew details, cleans, and sanitises step-by-step with professional-grade industrial equipment.
-              </p>
-            </div>
-
-            <div className="relative w-full max-w-3xl mx-auto aspect-video rounded-2xl overflow-hidden border-2 border-[#2C4A3E] shadow-2xl bg-black">
-              <video
-                controls
-                playsInline
-                preload="metadata"
-                poster={service.media?.hero?.url || service.imageUrl}
-                className="w-full h-full object-cover"
-              >
-                <source src={uploadedVideoUrlResolved} />
-                Your browser does not support HTML5 video streaming.
-              </video>
-            </div>
+          <div className="mb-14 flex flex-col items-center">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster={service.media?.hero?.url || service.imageUrl}
+              className="max-h-[520px] w-auto max-w-full rounded-2xl shadow-lg"
+            >
+              <source src={uploadedVideoUrlResolved} />
+              Your browser does not support HTML5 video streaming.
+            </video>
           </div>
         )}
 
         {/* YouTube Video Walkthrough */}
         {youtubeEmbedUrl && (
-          <div className="p-6 sm:p-8 rounded-3xl bg-[#0F1E19] text-[#F4EFE6] border-2 border-red-500/40 shadow-xl mb-14">
-            <div className="text-center max-w-xl mx-auto mb-4">
-              <p className="text-xs text-[#A3B8B0]">
-                Watch our video demonstration and detailed cleaning process for {service.title}.
-              </p>
-            </div>
-
-            <div className="relative w-full max-w-3xl mx-auto aspect-video rounded-2xl overflow-hidden border-2 border-red-900/50 shadow-2xl bg-black">
-              <iframe
-                src={youtubeEmbedUrl}
-                title={`${service.title} Video`}
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
+          <div className="mb-14 flex flex-col items-center">
+            <iframe
+              src={youtubeEmbedUrl}
+              title={`${service.title} Video`}
+              className={`w-full rounded-2xl shadow-lg border-0 ${
+                youtubeUrlResolved.includes('/shorts/')
+                  ? 'max-w-xs aspect-[9/16]'
+                  : 'max-w-3xl aspect-video'
+              }`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
           </div>
         )}
 
